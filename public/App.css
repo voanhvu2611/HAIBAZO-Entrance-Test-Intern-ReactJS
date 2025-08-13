@@ -1,165 +1,235 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
 /* Game Container */
 .game-container {
-  width: 94.5%;
-  max-width: 1030px;
-  margin: 0 auto;
-  padding-left: 30px;
-  background-color: white;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 20px;
+  background: white;
   font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Game Wrapper */
+.game-wrapper {
+  border: 2px solid #000;
+  padding: 15px 30px 5px 30px;
+  background: white;
+  max-width: 1000px;
+  width: 100%;
+  height: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  box-sizing: border-box;
 }
 
 /* Game Title */
 .game-title {
   font-size: 2rem;
   font-weight: bold;
-  margin-bottom: 24px;
-  color: #333;
-  text-align: justify;
+  color: black;
+  text-transform: uppercase;
+  align-self: flex-start;
 }
 
-.green {
-  color: green;
+/* Title states */
+.game-title.green {
+  color: #00d440;
 }
 
 .game-title.red {
-  color: red;
+  color: #ff6b6b;
 }
 
 /* Controls Section */
 .controls {
-  margin-bottom: 16px;
+  margin-bottom: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
+  background: white;
+  padding: 0;
+  width: 100%;
+  max-width: 400px;
+  align-self: flex-start;
 }
 
 .control-group {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
 }
 
 .control-label {
-  font-size: 1.125rem;
-  font-weight: 500;
-  color: #333;
+  font-size: 1.1rem;
+  font-weight: normal;
+  color: black;
+  min-width: 60px;
 }
 
 .points-input {
-  border: 1px solid #d1d5db;
-  padding: 4px 12px;
-  width: 80px;
+  border: 1px solid #ccc;
+  padding: 3px;
+  width: 60px;
   font-size: 1rem;
-  border-radius: 4px;
+  border-radius: 0;
+  background: white;
+  text-align: left;
+  font-weight: normal;
 }
 
 .points-input:focus {
   outline: none;
-  border-color: #ef4444;
-  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+  border-color: #000;
 }
 
 .time-display {
-  font-size: 1.125rem;
-  color: #333;
-  padding-left: 11px;
+  font-size: 1rem;
+  font-weight: normal;
+  padding: 3px;
+  min-width: 50px;
+  text-align: left;
+  color: black;
 }
 
 /* Button Group */
 .button-group {
   display: flex;
-  gap: 16px;
+  gap: 10px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
 }
 
 .btn {
-  padding: 8px 16px;
-  border: 1px solid #9ca3af;
-  background-color: #f3f4f6;
+  padding: 6px 12px;
+  border: 1px solid #000;
   cursor: pointer;
-  transition: all 0.2s;
-  border-radius: 4px;
+  transition: all 0.2s ease;
+  border-radius: 0;
   font-size: 1rem;
+  font-weight: normal;
+  text-transform: none;
+  letter-spacing: normal;
+  position: relative;
+  overflow: hidden;
+  box-shadow: none;
 }
 
-.btn:hover {
-  background-color: #e5e7eb;
+.btn::before {
+  display: none;
+}
+
+.btn-play {
+  background: #e6e4e4;
+  color: black;
+  border: 1px solid #000;
+}
+
+.btn-play:hover {
+  background: #cfcece;
 }
 
 .btn-restart {
-  color: #333;
+  background: #e6e4e4;
+  color: black;
+  border: 1px solid #000;
+}
+
+.btn-restart:hover {
+  background: #cfcece;
 }
 
 .btn-autoplay {
-  color: #333;
+  background: #e6e4e4;
+  color: black;
+  border: 1px solid #000;
+}
+
+.btn-autoplay:hover {
+  background: #cfcece;
 }
 
 .btn-autoplay.active {
-  background-color: #dbeafe;
-  color: #1e40af;
-  border-color: #93c5fd;
-}
-
-.btn-autoplay.active:hover {
-  background-color: #bfdbfe;
+  background: #f0f0f0;
+  box-shadow: none;
 }
 
 /* Game Area */
 .game-area {
   position: relative;
-  border: 2px solid #000;
-  background-color: #f9fafb;
-  width: 95%;
-  height: 60vh;
-  min-height: 280px;
-  max-height: 500px;
+  border: 1px solid #000;
+  background: white;
+  width: 100%;
+  height: auto;
+  min-height: 400px;
+  max-height: 75vh;
+  flex: 1;
+  margin-top: 10px;
   overflow: hidden;
-  margin-bottom: 16px;
   aspect-ratio: 16/10;
   box-sizing: border-box;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: none;
 }
 
 /* Number Circles */
 .number-circle {
   position: absolute;
-  width: clamp(30px, 4.5vw, 45px);
-  height: clamp(30px, 4.5vw, 45px);
+  width: clamp(35px, 4vw, 55px);
+  height: clamp(35px, 4vw, 55px);
   border-radius: 50%;
-  border: 1px solid;
+  border: 1px solid #ff6b6b;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s;
-  font-size: clamp(0.7rem, 1.2vw, 0.9rem);
-  font-weight: 500;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  font-weight: normal;
   z-index: 10;
+  background: white;
+  color: black;
 }
 
 .number-circle.default {
   background-color: white;
-  border-color: #ef4444;
-  color: #0a0a0a;
-}
-
-.number-circle.next {
-  background-color: white;
-  border-color: #ef4444;
-  color: #0a0a0a;
+  border-color: #ff6b6b;
+  color: black;
 }
 
 .number-circle:hover {
-  background-color: #fef2f2;
+  background-color: #faf8f8;
 }
 
 .number-circle.clicked {
-  background-color: #ef4444;
-  border-color: #dc2626;
+  background-color: #ff6b6b;
+  border-color: #ff6b6b;
   color: white;
 }
 
 .number-circle.fade-out {
-  background-color: #ef4444;
-  border-color: #dc2626;
+  background-color: #ff6b6b;
+  border-color: #ff6b6b;
   opacity: 0;
   pointer-events: none;
   position: absolute;
@@ -167,131 +237,145 @@
 
 .timer-text {
   position: absolute;
-  font-size: 0.7rem;
-  top: 27px;
-  right: 9px;
-  color: white;
+  font-size: 0.75rem;
+  top: 33px;
+  right: 13px;
+  color: rgb(247, 245, 245);
 }
 
 /* Status Bar */
 .status-bar {
-  margin-top: 16px;
+  margin-top: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  background: white;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  border: none;
+  width: 100%;
+  height: 20px;
+  max-width: 400px;
+  align-self: flex-start;
 }
 
-.next-info {
-  font-size: 1.125rem;
-  color: #333;
+.status-info {
+  font-size: 1.1rem;
+  color: black;
+  font-weight: normal;
+  margin-bottom: 15px;
 }
 
 .next-number {
   font-weight: bold;
-  color: #ef4444;
+  color: black;
+  font-size: 1.3rem;
+  margin-left: 5px;
 }
 
 .completion-message {
-  color: #059669;
+  color: black;
   font-weight: bold;
-  font-size: 1.125rem;
+  font-size: 1.1rem;
 }
-
 
 /* Responsive Design */
 @media (max-width: 768px) {
   .game-container {
-    padding: 16px;
+    padding: 10px;
+  }
+
+  .game-wrapper {
+    padding: 15px;
+    max-height: 95vh;
   }
 
   .game-title {
-    font-size: 1.5rem;
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
   }
 
   .game-area {
-    height: 45vh;
-    min-height: 220px;
-    max-height: 320px;
-    padding: 8px;
+    min-height: 300px;
+    max-height: 65vh;
   }
 
   .controls {
-    gap: 12px;
+    gap: 6px;
   }
 
   .control-group {
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px;
   }
 
   .button-group {
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px;
   }
 
   .btn {
-    padding: 6px 12px;
-    font-size: 0.875rem;
-  }
-
-  .status-bar {
-    flex-direction: column;
-    gap: 8px;
-    align-items: flex-start;
+    padding: clamp(3px, 1vw, 6px) clamp(6px, 1.5vw, 10px);
+    font-size: clamp(0.7rem, 2vw, 0.8rem);
   }
 }
 
 @media (max-width: 480px) {
   .game-container {
-    padding: 12px;
+    padding: 5px;
+  }
+
+  .game-wrapper {
+    padding: 10px;
+    max-height: 98vh;
   }
 
   .game-title {
-    font-size: 1.25rem;
-    margin-bottom: 16px;
+    font-size: clamp(1rem, 3.5vw, 1.3rem);
   }
 
   .game-area {
-    height: 40vh;
-    min-height: 180px;
-    max-height: 250px;
-    padding: 6px;
+    min-height: 250px;
+    max-height: 60vh;
   }
 
   .control-group {
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: 2px;
   }
 
   .points-input {
-    width: 60px;
+    width: clamp(40px, 12vw, 50px);
   }
 
   .btn {
-    padding: 4px 8px;
-    font-size: 0.75rem;
+    padding: clamp(2px, 0.8vw, 4px) clamp(4px, 1vw, 6px);
+    font-size: clamp(0.65rem, 1.8vw, 0.75rem);
   }
 }
 
-/* Landscape orientation for mobile */
+/* Landscape for mobile */
 @media (max-width: 768px) and (orientation: landscape) {
   .game-area {
-    height: 65vh;
-    min-height: 180px;
-    max-height: 300px;
-    padding: 5px;
+    min-height: 200px;
+    max-height: 55vh;
   }
 
   .game-container {
-    padding: 8px;
+    padding: 5px;
+  }
+
+  .game-wrapper {
+    padding: 10px;
+    max-height: 95vh;
   }
 
   .controls {
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 8px;
+    gap: 4px;
   }
 
   .control-group {
